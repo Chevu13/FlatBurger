@@ -66,6 +66,16 @@
   }
 }
 
+/* Traka sa sloganima */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
 /* Hero: jedno blago pojavljivanje, bez čekanja na JavaScript */
 @keyframes hero-in {
   from {
@@ -84,7 +94,8 @@
   html {
     scroll-behavior: auto;
   }
-  .hero-in {
+  .hero-in,
+  .marquee {
     animation: none;
   }
 }

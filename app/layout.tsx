@@ -6,7 +6,7 @@ import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 // Bold kondenzovani verzal kao na njihovim plakatima, Barlow za tekst.
-const barlowC = Barlow_Condensed({ weight: ["500", "600", "700", "800"], subsets: ["latin", "latin-ext"], variable: "--font-barlow-c", display: "swap" });
+const barlowC = Barlow_Condensed({ weight: ["500", "600", "700", "800"], style: ["normal", "italic"], subsets: ["latin", "latin-ext"], variable: "--font-barlow-c", display: "swap" });
 const barlow = Barlow({ weight: ["400", "500", "600"], subsets: ["latin", "latin-ext"], variable: "--font-barlow", display: "swap" });
 
 const title = "Flat Burger — Smash burgeri | Dečanska 4, Beograd";

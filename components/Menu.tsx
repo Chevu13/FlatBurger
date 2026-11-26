@@ -68,7 +68,7 @@ export function Menu() {
       <div className={wrap}>
         <Reveal className="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
           <h2 id="meni-naslov" className={h2}>
-            Uz <span className={accent}>burger</span>
+            Your burger&apos;s <span className={accent}>best friend</span>
           </h2>
           <p className="max-w-sm text-ink-soft md:pb-2 md:text-right">{category.intro}</p>
         </Reveal>

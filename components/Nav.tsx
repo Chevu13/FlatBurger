@@ -30,7 +30,7 @@ export function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow,padding] duration-500 ${
-          solid ? "bg-cream/92 py-2 text-ink shadow-[0_1px_0_rgba(23,19,16,.12)] backdrop-blur-md" : "py-4 text-paper lg:text-ink"
+          solid ? "bg-cream/92 py-2 text-ink shadow-[0_1px_0_rgba(23,19,16,.12)] backdrop-blur-md" : "py-4 text-paper"
         } ${menuOpen ? "!bg-ink !text-paper !shadow-none" : ""}`}
       >
         <nav aria-label="Glavna navigacija" className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 md:px-10">

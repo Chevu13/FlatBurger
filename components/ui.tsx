@@ -21,7 +21,7 @@ export function Reveal({ children, delay = 0, className, ...rest }: HTMLMotionPr
   );
 }
 
-type BtnProps = { children: ReactNode; variant?: "solid" | "ghost" | "link" | "wolt"; className?: string; href: string };
+type BtnProps = { children: ReactNode; variant?: "solid" | "ghost" | "link" | "wolt" | "cheese" | "paper"; className?: string; href: string };
 
 export function Button({ children, variant = "solid", className = "", href }: BtnProps) {
   const styles = {
@@ -29,12 +29,14 @@ export function Button({ children, variant = "solid", className = "", href }: Bt
     ghost: "min-h-12 rounded-full px-7 border border-current hover:bg-ink hover:border-ink hover:text-paper",
     link: "border-b border-current py-2 hover:opacity-65",
     wolt: "min-h-12 rounded-full px-7 bg-tomato text-paper hover:bg-ink",
+    cheese: "min-h-12 rounded-full px-7 bg-crust text-ink hover:bg-paper",
+    paper: "min-h-12 rounded-full px-7 bg-paper text-ink hover:bg-crust",
   }[variant];
   const external = href.startsWith("http");
   return (
     <a
       href={href}
-      className={`group inline-flex items-center justify-center gap-3 font-label text-[0.74rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 ${styles} ${className}`}
+      className={`group inline-flex items-center justify-center gap-3 font-label text-[0.95rem] font-bold uppercase tracking-[0.1em] transition-colors duration-300 ${styles} ${className}`}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}

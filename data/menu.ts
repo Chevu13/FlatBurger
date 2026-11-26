@@ -21,7 +21,7 @@ export const menu: MenuCategory[] = [
   {
     id: "prilozi",
     label: "Prilozi",
-    intro: "Za uz burger — ili kao meni, uz Coca-Colu.",
+    intro: "Biraj stranu: batat ili pomfrit. Ili oba.",
     groups: [
       {
         label: "Prilozi",

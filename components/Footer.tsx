@@ -35,7 +35,11 @@ export function Footer() {
           </address>
         </div>
 
-        <p className="mt-12 border-t border-paper/10 pt-6 text-sm text-paper/50">
+        <p aria-hidden className="mt-14 font-display text-[clamp(3rem,11.5vw,10rem)] font-extrabold italic uppercase leading-[0.85] text-paper">
+          Everything is <span className="text-crust">flat.</span>
+        </p>
+
+        <p className="mt-10 border-t border-paper/10 pt-6 text-sm text-paper/50">
           © {new Date().getFullYear()} {business.name} · {business.slogan}
         </p>
       </div>
