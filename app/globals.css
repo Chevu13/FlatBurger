@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Flat Burger: kobaltno plava iz logoa, krem sa ambalaže, crvena ivica kioska, žuta od čedra */
+  --color-cream: #f2ede3;
+  --color-paper: #faf7f1;
+  --color-ink: #10111c;
+  --color-ink-soft: #2a2b38;
+  --color-tomato: #e0362c;
+  --color-tomato-deep: #b8261e;
+  --color-basil: #1f36c8;
+  --color-crust: #f5b72a;
+  --color-muted: #686977;
+
+  --font-display: var(--font-barlow-c), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-barlow-c), "Arial Narrow", sans-serif;
+  --font-label: var(--font-barlow-c), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-tomato);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-tomato);
+    outline-offset: 3px;
+  }
+}
+
+/* Zrnasta tekstura papira preko cele stranice */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorijalna mreža galerije: šest kadrova različitih proporcija */
+.gallery-grid {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 9.5rem;
+  grid-template-areas: "a a" "b c" "b d" "e d" "f f";
+}
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(11rem, 17vw, 15.5rem);
+    grid-template-areas: "a a b c" "a a b d" "e e f d";
+  }
+}
+
+/* Hero: jedno blago pojavljivanje, bez čekanja na JavaScript */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.hero-in {
+  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-in-delay {
+  animation-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-in {
+    animation: none;
+  }
+}
